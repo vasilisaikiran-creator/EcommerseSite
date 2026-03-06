@@ -1,0 +1,7 @@
+INSERT INTO products (name, description, price_inr, category, image_url, stock) VALUES
+('Spicy Chicken Burger', 'Crispy chicken patty with our signature spicy sauce, fresh lettuce, and tomatoes.', 350.00, 'Fast Food', 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60', 50),
+('Margherita Pizza', 'Classic Italian pizza with fresh mozzarella, tomatoes, and basil.', 450.00, 'Pizza', 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60', 30),
+('Sushi Platter', 'Assorted fresh sushi rolls with soy sauce and wasabi.', 1200.00, 'Japanese', 'https://images.unsplash.com/photo-1553621042-f6e147245754?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60', 15),
+('Paneer Tikka Masala', 'Rich and creamy North Indian curry with grilled paneer chunks.', 380.00, 'Indian', 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60', 40),
+('Chocolate Lava Cake', 'Warm chocolate cake with a gooey molten center.', 250.00, 'Dessert', 'https://images.unsplash.com/photo-1563805042-7684c8a9e9ce?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60', 25),
+('Avocado Toast', 'Toasted sourdough with smashed avocado and cherry tomatoes.', 300.00, 'Healthy', 'https://images.unsplash.com/photo-1525351484163-7529414344d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60', 20);
