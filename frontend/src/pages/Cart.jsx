@@ -5,6 +5,7 @@ import { useAuthStore } from '../store/authStore';
 import { Trash2, Plus, Minus, CreditCard, ShoppingBag, Loader2, MapPin, Phone, User, Home, ArrowRight, ArrowLeft, ShieldCheck } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import PaymentModal from '../components/PaymentModal';
+import { API_BASE_URL } from '../api/config';
 
 export default function Cart() {
     const { cart, removeFromCart, updateQuantity, getTotal, formatPrice, clearCart, currency } = useCartStore();
@@ -34,7 +35,7 @@ export default function Cart() {
         const fullAddress = `${addressData.street}, ${addressData.city} - ${addressData.pincode}`;
 
         try {
-            const response = await fetch('http://localhost:5000/api/orders', {
+            const response = await fetch(`${API_BASE_URL}/api/orders`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({

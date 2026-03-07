@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../store/authStore';
 import { useNotificationStore } from '../store/notificationStore';
 import { LogIn, Mail, Lock, Phone, Github, ArrowRight, Loader2, Key } from 'lucide-react';
+import { API_BASE_URL } from '../api/config';
 
 export default function Login() {
     const navigate = useNavigate();
@@ -24,7 +25,7 @@ export default function Login() {
         const identifier = loginMethod === 'email' ? formData.email : formData.mobile;
 
         try {
-            const response = await fetch('http://localhost:5000/api/auth/login', {
+            const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({

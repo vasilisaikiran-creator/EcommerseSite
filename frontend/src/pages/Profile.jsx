@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useAuthStore } from '../store/authStore';
 import { Package, MapPin, Clock, Truck, CheckCircle2, ShoppingBag, Loader2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { API_BASE_URL } from '../api/config';
 
 export default function Profile() {
     const { user, token } = useAuthStore();
@@ -13,7 +14,7 @@ export default function Profile() {
         const fetchUserOrders = async () => {
             if (!token) return;
             try {
-                const response = await fetch('http://localhost:5000/api/orders', {
+                const response = await fetch(`${API_BASE_URL}/api/orders`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 if (response.ok) {

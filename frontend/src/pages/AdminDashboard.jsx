@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Package, IndianRupee, TrendingUp, Users, Plus, Edit2, Trash2, Box, Loader2, X, Image as ImageIcon } from 'lucide-react';
 import { useAuthStore } from '../store/authStore';
 import { useNotificationStore } from '../store/notificationStore';
+import { API_BASE_URL } from '../api/config';
 
 export default function AdminDashboard() {
     const [activeTab, setActiveTab] = useState('overview');
@@ -26,8 +27,8 @@ export default function AdminDashboard() {
         setIsLoading(true);
         try {
             const [productsRes, ordersRes] = await Promise.all([
-                fetch('http://localhost:5000/api/products'),
-                fetch('http://localhost:5000/api/orders', {
+                fetch(`${API_BASE_URL}/api/products`),
+                fetch(`${API_BASE_URL}/api/orders`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 })
             ]);
@@ -55,7 +56,7 @@ export default function AdminDashboard() {
     const handleDelete = async (id) => {
         if (!window.confirm('Are you sure you want to delete this product?')) return;
         try {
-            const res = await fetch(`http://localhost:5000/api/products/${id}`, {
+            const res = await fetch(`${API_BASE_URL}/api/products/${id}`, {
                 method: 'DELETE',
                 headers: { 'Authorization': `Bearer ${token}` }
             });
@@ -102,8 +103,8 @@ export default function AdminDashboard() {
         e.preventDefault();
         const method = currentProduct ? 'PUT' : 'POST';
         const url = currentProduct
-            ? `http://localhost:5000/api/products/${currentProduct.id}`
-            : 'http://localhost:5000/api/products';
+            ? `${API_BASE_URL}/api/products/${currentProduct.id}`
+            : `${API_BASE_URL}/api/products`;
 
         try {
             const res = await fetch(url, {

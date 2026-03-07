@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { PackageOpen, Clock, CheckCircle2, Truck, ClipboardList, Loader2 } from 'lucide-react';
 import { useNotificationStore } from '../store/notificationStore';
 import { useAuthStore } from '../store/authStore';
+import { API_BASE_URL } from '../api/config';
 
 const getStatusColor = (status) => {
     switch (status) {
@@ -33,7 +34,7 @@ export default function WarehouseDashboard() {
 
     const fetchOrders = async () => {
         try {
-            const response = await fetch('http://localhost:5000/api/orders', {
+            const response = await fetch(`${API_BASE_URL}/api/orders`, {
                 headers: { 'Authorization': `Bearer ${token}` }
             });
             if (response.ok) {
@@ -61,7 +62,7 @@ export default function WarehouseDashboard() {
 
         // Async DB update to Backend
         try {
-            const response = await fetch(`http://localhost:5000/api/orders/${id}/status`, {
+            const response = await fetch(`${API_BASE_URL}/api/orders/${id}/status`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
