@@ -136,14 +136,36 @@ If you prefer cloud-hosting using professional "Platform as a Service" (PaaS) pr
 3.  **Configure Service**:
     -   **Root Directory**: Set this to **`backend`**.
 4.  **Persistent Storage (Critical for SQLite)**:
-    -   Go to **Settings** -> **Volumes**. Add a volume called `data` and mount it to `/app/data`.
-5.  **Environment Variables**:
+    -   Go to the **Settings** tab in Railway.
+    -   Click **Volumes** -> **Add Volume**.
+    -   Name: `data`
+    -   Mount Path: `/app/data`
+6.  **Environment Variables**:
     -   Go to the **Variables** tab in Railway.
-    -   Add `JWT_SECRET=YourSuperSecretKey`
+    -   Add `JWT_SECRET=VasiliKitchenSecret@2026!`
     -   Add `PORT=5000`.
-6.  **Public Domain**:
+    -   Add `DB_PATH=/app/data/foodstore.db` (This tells the code to save data in the persistent volume).
+7.  **Public Domain**:
     -   Go to **Settings** -> **Public Networking**.
-    -   Click **Generate Domain**. You will get a URL like `backend-production.up.railway.app`.
+    -   Click **Generate Domain**. You will get a URL like `https://backend-production.up.railway.app`. **Copy this URL.**
+
+---
+
+## 🚨 Troubleshooting Common Errors
+
+### 1. "Catalogue Sync Failed" or "Unexpected token '<'"
+This happens when your frontend doesn't know where the backend is.
+- **Problem**: You forgot to set `VITE_API_URL` in Vercel.
+- **Solution**: 
+  1. Go to Vercel **Settings** -> **Environment Variables**.
+  2. Add `VITE_API_URL` with the value of your Railway backend URL (e.g., `https://backend-production.up.railway.app`).
+  3. **IMPORTANT**: You must **redeploy** your project in Vercel after saving this variable.
+
+### 2. "Failed to Fetch" (Local Development)
+If you see this error while running locally:
+- Make sure you ran `npm run dev` from the **root folder**.
+- Check if your backend is running on `http://localhost:5000`.
+- We have now added a **Vite Proxy** in `vite.config.js` to automatically handle this for you!
 
 ---
 
