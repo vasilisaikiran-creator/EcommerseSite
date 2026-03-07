@@ -1,0 +1,16 @@
+{
+    "name": "ecommerse-site",
+    "private": true,
+    "workspaces": [
+        "frontend",
+        "backend"
+    ],
+    "scripts": {
+        "dev": "concurrently \"npm run dev --workspace backend\" \"npm run dev --workspace frontend\"",
+        "build": "npm run build --workspace frontend",
+        "start": "npm start --workspace backend"
+    },
+    "devDependencies": {
+        "concurrently": "^8.2.0"
+    }
+}

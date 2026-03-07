@@ -2,7 +2,8 @@ const sqlite3 = require('sqlite3').verbose();
 const path = require('path');
 
 // Use SQLite database in memory or simple file (here we use a file for persistence)
-const dbPath = path.resolve(__dirname, 'foodstore.db');
+// For cloud deployments, DB_PATH can be set to point to a persistent volume (e.g., /app/data/foodstore.db)
+const dbPath = process.env.DB_PATH || path.resolve(__dirname, 'foodstore.db');
 const db = new sqlite3.Database(dbPath, (err) => {
     if (err) {
         console.error('Error connecting to SQLite database', err);

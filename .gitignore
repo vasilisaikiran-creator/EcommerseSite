@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Environment Variables
+.env
+.env.local
+
+# Database
+foodstore.db
+*.sqlite
+*.sqlite3
+
+# Build Outputs
+frontend/dist/
+frontend_production.zip
+
+# IDEs and OS
+.vscode/
+.idea/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# IIS / iisnode
+backend/iisnode/
+web.config
