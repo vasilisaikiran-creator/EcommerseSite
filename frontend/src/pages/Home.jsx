@@ -19,8 +19,8 @@ export default function Home() {
                 const data = await response.json();
                 setProducts(data);
             } catch (err) {
-                console.error(err);
-                setError(err.message);
+                console.error('Fetch error for URL:', `${API_BASE_URL}/api/products`, err);
+                setError(`Failed to connect to: ${API_BASE_URL || '(Internal Proxy)'}. Error: ${err.message}`);
             } finally {
                 setIsLoading(false);
             }
