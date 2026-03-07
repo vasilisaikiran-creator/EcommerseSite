@@ -134,7 +134,7 @@ export default function Home() {
                         </div>
                         <h2 className="text-5xl font-black tracking-tight leading-tight">Authentic Village Roots,<br /><span className="text-orange-400">Handcrafted Love.</span></h2>
                         <p className="text-gray-300 text-lg font-medium leading-relaxed">
-                            Founded by <span className="text-white font-bold underline underline-offset-4 decoration-orange-400">Padmasaikiran Vasili</span>, we bring the forgotten flavors of rural kitchens to your table. Every spice is hand-ground, and every recipe is a legacy passed down through generations.
+                            Founded by <span className="text-white font-bold underline underline-offset-4 decoration-orange-400">UshaKiran Vasili</span>, we bring the forgotten flavors of rural kitchens to your table. Every spice is hand-ground, and every recipe is a legacy passed down through generations.
                         </p>
                         <div className="flex gap-6">
                             <div className="bg-white/5 backdrop-blur-sm p-6 rounded-3xl border border-white/10 flex-1">
