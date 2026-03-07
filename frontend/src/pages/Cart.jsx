@@ -12,7 +12,6 @@ export default function Cart() {
     const navigate = useNavigate();
     const { user } = useAuthStore();
 
-    const [isProcessing, setIsProcessing] = useState(false);
     const [step, setStep] = useState('cart'); // 'cart', 'address'
     const [showPaymentModal, setShowPaymentModal] = useState(false);
 
@@ -30,7 +29,6 @@ export default function Cart() {
     }, []);
 
     const handleFinalOrder = async () => {
-        setIsProcessing(true);
         setShowPaymentModal(false);
 
         const fullAddress = `${addressData.street}, ${addressData.city} - ${addressData.pincode}`;
@@ -54,7 +52,6 @@ export default function Cart() {
             const orderNumber = data.orderId;
 
             clearCart();
-            setIsProcessing(false);
 
             addNotification({
                 type: 'success',
@@ -73,7 +70,6 @@ export default function Cart() {
             navigate('/profile');
         } catch (err) {
             console.error(err);
-            setIsProcessing(false);
             addNotification({
                 type: 'error',
                 title: 'Submission Error',

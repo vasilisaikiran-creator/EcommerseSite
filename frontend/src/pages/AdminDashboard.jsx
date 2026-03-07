@@ -63,7 +63,7 @@ export default function AdminDashboard() {
                 addNotification({ type: 'success', title: 'Deleted', message: 'Product removed successfully.' });
                 fetchData();
             }
-        } catch (err) {
+        } catch (_) {
             addNotification({ type: 'error', title: 'Error', message: 'Failed to delete product.' });
         }
     };
@@ -124,7 +124,7 @@ export default function AdminDashboard() {
                 handleCloseModal();
                 fetchData();
             }
-        } catch (err) {
+        } catch (_) {
             addNotification({ type: 'error', title: 'Error', message: 'Operation failed.' });
         }
     };

@@ -7,7 +7,8 @@ export default function PaymentModal({ isOpen, onClose, onPaymentSuccess, amount
 
     useEffect(() => {
         if (!isOpen) {
-            setStep('method'); // Reset when closed
+            // Delay state update to avoid cascading render warning
+            setTimeout(() => setStep('method'), 0);
         }
     }, [isOpen]);
 
