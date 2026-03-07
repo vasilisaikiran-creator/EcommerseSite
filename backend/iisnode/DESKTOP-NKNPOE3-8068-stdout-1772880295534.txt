@@ -1,0 +1,2 @@
+Server started on port \\.\pipe\e50c09fb-6456-4a64-a277-f0634fc60078
+Connected to SQLite database at C:\Antigravity-projects\EcommerseSite\backend\foodstore.db

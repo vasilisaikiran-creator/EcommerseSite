@@ -10,6 +10,10 @@ app.use(express.json());
 app.use(cors());
 
 // --- Health Check ---
+app.get('/', (req, res) => {
+  res.json({ message: "Vasili's Kitchen API is online", status: 'healthy' });
+});
+
 app.get('/api/health', (req, res) => {
   res.json({ status: 'Platform API is running!' });
 });

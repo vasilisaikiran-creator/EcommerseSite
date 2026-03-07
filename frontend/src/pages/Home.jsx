@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import ProductCard from '../components/ProductCard';
 import { Filter, Search, Loader2, ArrowRight } from 'lucide-react';
+import { API_BASE_URL } from '../api/config';
 
 export default function Home() {
     const [searchTerm, setSearchTerm] = useState('');
@@ -13,7 +14,7 @@ export default function Home() {
         document.title = "Vasili's Kitchen | A taste of Village foods";
         const fetchProducts = async () => {
             try {
-                const response = await fetch('http://localhost:5000/api/products');
+                const response = await fetch(`${API_BASE_URL}/api/products`);
                 if (!response.ok) throw new Error('Failed to fetch products');
                 const data = await response.json();
                 setProducts(data);
